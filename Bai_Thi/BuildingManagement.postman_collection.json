@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "Building Management API (BuildingDB)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1/buildings"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Danh sach toa nha (phan trang 5 item)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}?page=0&size=5",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Chi tiet toa nha theo ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "3A. Them moi toa nha (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"buildingName\": \"Landmark 81\",\n  \"buildingArea\": 141000.5,\n  \"areaUnit\": \"m2\",\n  \"startDate\": \"2026-01-15\",\n  \"time\": 36,\n  \"timeUnit\": \"thang\",\n  \"design\": \"/uploads/landmark81.png\",\n  \"content\": \"Xay dung toa nha phuc hop thuong mai va can ho cao cap\"\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "3B. Them moi toa nha (Upload anh form-data)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "buildingName",
+              "value": "Bitexco Financial Tower",
+              "type": "text"
+            },
+            {
+              "key": "buildingArea",
+              "value": "37700",
+              "type": "text"
+            },
+            {
+              "key": "areaUnit",
+              "value": "m2",
+              "type": "text"
+            },
+            {
+              "key": "startDate",
+              "value": "2026-03-01",
+              "type": "text"
+            },
+            {
+              "key": "time",
+              "value": "24",
+              "type": "text"
+            },
+            {
+              "key": "timeUnit",
+              "value": "thang",
+              "type": "text"
+            },
+            {
+              "key": "content",
+              "value": "Xay dung thap tai chinh van phong",
+              "type": "text"
+            },
+            {
+              "key": "designFile",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "4. Cap nhat toa nha + Upload anh (form-data)",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "buildingName",
+              "value": "Landmark 81 Tower",
+              "type": "text"
+            },
+            {
+              "key": "buildingArea",
+              "value": "142000",
+              "type": "text"
+            },
+            {
+              "key": "areaUnit",
+              "value": "m2",
+              "type": "text"
+            },
+            {
+              "key": "startDate",
+              "value": "2026-01-15",
+              "type": "text"
+            },
+            {
+              "key": "time",
+              "value": "40",
+              "type": "text"
+            },
+            {
+              "key": "timeUnit",
+              "value": "thang",
+              "type": "text"
+            },
+            {
+              "key": "content",
+              "value": "Cap nhat noi dung thi cong phan than",
+              "type": "text"
+            },
+            {
+              "key": "designFile",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/1"
+      }
+    },
+    {
+      "name": "5. Thay doi trang thai toa nha (0, 1, 2)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": 2\n}"
+        },
+        "url": "{{baseUrl}}/1/status"
+      }
+    },
+    {
+      "name": "6A. Tim kiem theo ten (tuong doi)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/search?name=landmark&page=0&size=5",
+          "host": [
+            "{{baseUrl}}",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "name",
+              "value": "landmark"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6B. Tim kiem theo trang thai (chinh xac)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/search?status=1&page=0&size=5",
+          "host": [
+            "{{baseUrl}}",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "1"
+            },
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

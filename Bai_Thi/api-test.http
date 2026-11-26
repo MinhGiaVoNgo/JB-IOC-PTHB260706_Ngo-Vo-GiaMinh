@@ -1,0 +1,71 @@
+@baseUrl = http://localhost:8080/api/v1/buildings
+
+### 1. Lấy danh sách tất cả tòa nhà (phân trang mặc định 5 item/trang)
+GET {{baseUrl}}?page=0&size=5
+
+### 2. Thêm mới tòa nhà (JSON)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "buildingName": "Landmark 81",
+  "buildingArea": 141000.5,
+  "areaUnit": "m2",
+  "startDate": "2026-01-15",
+  "time": 36,
+  "timeUnit": "thang",
+  "design": "/uploads/landmark81.png",
+  "content": "Xay dung toa nha phuc hop thuong mai va can ho cao cap"
+}
+
+### 3. Test lỗi validate và trùng tên (trả về 409 Conflict)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "buildingName": "Landmark 81",
+  "buildingArea": 50000,
+  "areaUnit": "m2",
+  "startDate": "2026-02-01",
+  "time": 24,
+  "timeUnit": "thang",
+  "design": "/uploads/test.png",
+  "content": "Test trung ten"
+}
+
+### 4. Cập nhật tòa nhà theo ID (JSON)
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "buildingName": "Landmark 81 Tower",
+  "buildingArea": 142000.0,
+  "areaUnit": "m2",
+  "startDate": "2026-01-15",
+  "time": 40,
+  "timeUnit": "thang",
+  "design": "/uploads/landmark81-v2.png",
+  "content": "Cap nhat thong tin thi cong"
+}
+
+### 5. Thay đổi trạng thái sang Đã hoàn thành (status = 2)
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 6. Thử đổi trạng thái khi đã là 2 (sẽ bị chặn - trả về 400 Bad Request)
+PATCH {{baseUrl}}/1/status
+Content-Type: application/json
+
+{
+  "status": 0
+}
+
+### 7. Tìm kiếm theo tên (tương đối)
+GET {{baseUrl}}/search?name=landmark&page=0&size=5
+
+### 8. Tìm kiếm theo trạng thái (chính xác)
+GET {{baseUrl}}/search?status=2&page=0&size=5
